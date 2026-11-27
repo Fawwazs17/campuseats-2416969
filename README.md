@@ -2,6 +2,14 @@
 
 Firebase project ID: campuseats-2416969
 
+Base: Route A, I continued from my own Week 4 code (all six Week 4 checks passed; my Week 1-4 code is at tag react-done).
+
+## Run it
+
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill in the six values from the Firebase console (gear icon, Settings, General, Your apps, Config). `.env.local` is git-ignored.
+3. `npm run dev`
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
