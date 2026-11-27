@@ -2,12 +2,12 @@ import VendorCard from '../components/VendorCard.jsx'
 import RecentlyViewed from '../components/RecentlyViewed.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import useVendors from '../hooks/useVendors.js'
-import useLocalStorage from '../hooks/useLocalStorage.js'
+import useRecentlyViewed from '../hooks/useRecentlyViewed.js'
 
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors()
-  // same key as VendorPage, so items viewed there show up here
-  const [recentlyViewed, setRecentlyViewed] = useLocalStorage('campuseats-recent', [])
+  // same per-user list as VendorPage, so items viewed there show up here
+  const recent = useRecentlyViewed()
 
   if (loading) return <Loading text="Loading vendors…" />
   if (error) return <ErrorMessage message={error} onRetry={reload} />
@@ -22,7 +22,7 @@ function HomePage() {
           ))}
         </div>
       </section>
-      <RecentlyViewed items={recentlyViewed} onClear={() => setRecentlyViewed([])} />
+      <RecentlyViewed items={recent.items} onClear={recent.clear} />
     </>
   )
 }

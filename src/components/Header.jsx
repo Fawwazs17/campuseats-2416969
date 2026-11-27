@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate } from 'react-router'
 import useCart from '../hooks/useCart.js'
 import { useAuth } from '../hooks/useAuth.js'
+import { recentKey } from '../hooks/useRecentlyViewed.js'
 
 function Header() {
   const { count } = useCart()
@@ -8,6 +9,7 @@ function Header() {
   const navigate = useNavigate()
 
   async function handleLogout() {
+    localStorage.removeItem(recentKey(user.uid)) // personal feature (digit 9): Log out clears Recently viewed
     await logout()
     navigate('/')
   }
