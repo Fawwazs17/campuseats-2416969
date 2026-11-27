@@ -1,4 +1,14 @@
-import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch } from 'firebase/firestore'
+import {
+  collection,
+  doc,
+  onSnapshot,
+  query,
+  where,
+  serverTimestamp,
+  writeBatch,
+  updateDoc,
+  deleteDoc,
+} from 'firebase/firestore'
 import { db } from '../firebase.js'
 
 // One order per vendor in the cart, all in a single batch (all saved, or none).
@@ -44,4 +54,14 @@ export function subscribeToMyOrders(uid, onData, onError) {
     },
     onError,
   )
+}
+
+// Update: change ONE field. The other fields of the order stay as they are.
+export function changePickupTime(orderId, pickupTime) {
+  return updateDoc(doc(db, 'orders', orderId), { pickupTime })
+}
+
+// Delete: remove the whole document.
+export function cancelOrder(orderId) {
+  return deleteDoc(doc(db, 'orders', orderId))
 }

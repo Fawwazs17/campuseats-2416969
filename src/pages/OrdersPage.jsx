@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import OrderStatus from '../components/OrderStatus.jsx'
+import OrderActions from '../components/OrderActions.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { useMyOrders } from '../hooks/useMyOrders.js'
 
@@ -29,6 +30,8 @@ function OrdersPage() {
               </p>
               <p className="price">RM {order.total.toFixed(2)}</p>
               <OrderStatus status={order.status} />
+              {/* change time / cancel only while the shop has not started cooking */}
+              {order.status === 'Received' && <OrderActions order={order} />}
             </li>
           ))}
         </ul>
