@@ -11,6 +11,8 @@ import {
 } from 'firebase/firestore'
 import { db } from '../firebase.js'
 
+export const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
+
 // One order per vendor in the cart, all in a single batch (all saved, or none).
 export async function placeOrders(user, cart, details) {
   const byVendor = new Map()
@@ -33,6 +35,7 @@ export async function placeOrders(user, cart, details) {
       pickupTime: details.pickupTime,
       vendorId,
       vendorName: lines[0].item.vendorName,
+      vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null, // Week 7: so the vendor can query their orders
       items: lines.map(({ item, qty }) => ({ itemId: item.id, name: item.name, price: item.price, qty })),
       total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
       status: 'Received',
@@ -65,3 +68,11 @@ export function changePickupTime(orderId, pickupTime) {
 export function cancelOrder(orderId) {
   return deleteDoc(doc(db, 'orders', orderId))
 }
+
+// Week 7: the vendor dashboard reads the orders for the stall this user owns.
+export function subscribeToVendorOrders(ownerUid, onData, onError) {
+  const q = query(collection(db, 'orders'), where('vendorOwnerUid', '==', ownerUid))
+  return onSnapshot(q, (s) => onData(s.docs.map((d) => ({ id: d.id, ...d.data() }))), onError)
+}
+
+export const updateOrderStatus = (orderId, status) => updateDoc(doc(db, 'orders', orderId), { status })

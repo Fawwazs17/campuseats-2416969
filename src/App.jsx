@@ -13,6 +13,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
 import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
 import AdminPage from './pages/AdminPage.jsx'
 
 function App() {
@@ -33,6 +34,9 @@ function App() {
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
               </Route>
               {/* Week 7: pages for one role. UI only: firestore.rules is the real lock. */}
+              <Route element={<RoleRoute roles={['vendor']} />}>
+                <Route path="dashboard" element={<DashboardPage />} />
+              </Route>
               <Route element={<RoleRoute roles={['admin']} />}>
                 <Route path="admin" element={<AdminPage />} />
               </Route>
