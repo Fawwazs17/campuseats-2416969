@@ -116,3 +116,17 @@ a.recent-chip { display: inline-block; color: inherit; text-decoration: none; fo
 .recent-chip { background: #fff; border: 1px solid #e4e7eb; border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.9rem; }
 
 .footer { text-align: center; color: var(--muted); padding: 2rem 1rem; font-size: 0.85rem; }
+
+/* Week 5: log in / register */
+.auth-page { max-width: 420px; margin: 1.5rem auto; }
+.form { display: grid; gap: 0.4rem; }
+.form h2, .form h3 { margin: 0 0 0.5rem; }
+.form label { font-weight: 600; font-size: 0.9rem; margin-top: 0.4rem; }
+.form input, .form select { padding: 0.55rem 0.7rem; border: 1px solid #c5cbd3; border-radius: 8px; font: inherit; }
+.form .btn { margin-top: 0.6rem; }
+.btn-outline { background: #fff; color: var(--green); border: 1px solid var(--green); }
+.field-error { color: #b3261e; margin: 0.25rem 0 0; font-size: 0.85rem; }
+.nav { align-items: center; }
+.user-name { color: #fff; font-size: 0.9rem; opacity: 0.9; }
+.link { border: 0; background: none; padding: 0.25rem 0.5rem; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; }
+.link.danger { color: #b3261e; }
