@@ -1,10 +1,10 @@
 import { CartContext } from './cart-context.js'
 import useLocalStorage from '../hooks/useLocalStorage.js'
 
-// Holds the cart and past orders so every page can read them with useCart().
+// Holds the cart so every page can read it with useCart().
+// Week 6: placed orders live in Firestore now (services/orders.js), not here.
 function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage('campuseats-cart', []) // each line is { item, qty }
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
 
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
@@ -31,14 +31,11 @@ function CartProvider({ children }) {
     setCart((prevCart) => prevCart.filter((line) => line.item.id !== id))
   }
 
-  function placeOrder(details) {
-    const order = { id: Date.now(), placedAt: new Date().toISOString(), ...details, lines: cart, total }
-    setOrders((prev) => [order, ...prev]) // newest first
+  function clearCart() {
     setCart([])
-    return order
   }
 
-  const value = { cart, orders, count, total, addToCart, changeQty, removeFromCart, placeOrder }
+  const value = { cart, count, total, addToCart, changeQty, removeFromCart, clearCart }
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

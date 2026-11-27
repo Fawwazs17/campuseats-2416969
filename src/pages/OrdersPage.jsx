@@ -1,10 +1,13 @@
-import { Link, useLocation } from 'react-router'
-import useCart from '../hooks/useCart.js'
+import { Link } from 'react-router'
+import OrderStatus from '../components/OrderStatus.jsx'
+import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { useMyOrders } from '../hooks/useMyOrders.js'
 
 function OrdersPage() {
-  const { orders } = useCart()
-  const location = useLocation()
-  const justPlacedId = location.state?.justPlacedId // set by CartPage after checkout
+  const { orders, loading, error } = useMyOrders() // live from Firestore (was useCart().orders)
+
+  if (loading) return <Loading text="Loading your orders…" />
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
 
   return (
     <section>
@@ -16,22 +19,16 @@ function OrdersPage() {
       ) : (
         <ul className="order-list">
           {orders.map((order) => (
-            <li key={order.id} className={order.id === justPlacedId ? 'card order new' : 'card order'}>
-              {order.id === justPlacedId && <p className="notice">Thanks, {order.name}! Your order is placed.</p>}
-              <div className="order-head">
-                <h3>{new Date(order.placedAt).toLocaleString()}</h3>
-                <p className="price">RM {order.total.toFixed(2)}</p>
-              </div>
-              <p className="muted">
-                {order.name} · Mahallah {order.mahallah} · Pickup {order.pickupTime}
+            <li key={order.id} className="card">
+              <p className="cart-name">
+                {order.vendorName} · pickup {order.pickupTime}
               </p>
-              <ul className="order-lines">
-                {order.lines.map((line) => (
-                  <li key={line.item.id}>
-                    {line.qty} × {line.item.name}
-                  </li>
-                ))}
-              </ul>
+              <p className="muted">{order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}</p>
+              <p className="muted">
+                Placed {order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}
+              </p>
+              <p className="price">RM {order.total.toFixed(2)}</p>
+              <OrderStatus status={order.status} />
             </li>
           ))}
         </ul>

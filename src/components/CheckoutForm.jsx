@@ -21,8 +21,9 @@ function validate(values) {
   return errors
 }
 
-function CheckoutForm({ onPlaceOrder }) {
-  const [values, setValues] = useState(emptyForm)
+function CheckoutForm({ defaultName = '', onPlaceOrder }) {
+  // Week 6: the name starts filled in from the signed-in account
+  const [values, setValues] = useState({ ...emptyForm, name: defaultName })
   const [errors, setErrors] = useState({})
 
   function handleChange(event) {
@@ -36,8 +37,7 @@ function CheckoutForm({ onPlaceOrder }) {
     setErrors(newErrors)
     if (Object.keys(newErrors).length > 0) return
 
-    onPlaceOrder(values)
-    setValues(emptyForm)
+    onPlaceOrder(values) // CartPage saves it to Firestore, clears the cart and goes to /orders
   }
 
   return (
