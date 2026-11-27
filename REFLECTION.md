@@ -15,3 +15,21 @@
 4. Name one benefit of splitting the UI into small components.
 
    Each piece can be reused and changed in one place. For example, MenuItemCard is written once, and later the same card can show every dish on the menu.
+
+# Week 6
+
+> PLACEHOLDER: answer each question in your own words (4-8 sentences each). Not written by AI.
+
+1. Explain, step by step, what happens from the moment you click Place order until the new order appears on your Orders page. Name the functions in your own code that run, and say why you never call setOrders yourself.
+
+   _TODO (owner)_
+
+2. Why is orders a top-level collection, and why does each order copy vendorName and each item's name and price instead of storing only IDs?
+
+   _TODO (owner)_
+
+3. Your personal feature: which Firestore path and fields hold its data, and which line of your code reads it? Paste that line.
+
+   _TODO (owner)_
+
+Bugs hit this week (M2 section 4.3): _TODO (owner): what happened, the cause, your fix._
