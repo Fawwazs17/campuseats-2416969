@@ -67,5 +67,11 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
     }
+
+    // ---- recent/{uid}: personal feature (matric digit 9), Week 7 step ----
+    // Recently viewed: only that user can read and write their own list.
+    match /recent/{uid} {
+      allow read, write: if isUser(uid);
+    }
   }
 }
