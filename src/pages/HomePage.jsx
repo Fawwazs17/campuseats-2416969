@@ -1,7 +1,7 @@
 import VendorCard from '../components/VendorCard.jsx'
 import RecentlyViewed from '../components/RecentlyViewed.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
-import useVendors from '../hooks/useVendors.js'
+import { useVendors } from '../hooks/useVendors.js'
 import useRecentlyViewed from '../hooks/useRecentlyViewed.js'
 
 function HomePage() {

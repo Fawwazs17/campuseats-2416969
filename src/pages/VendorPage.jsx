@@ -2,12 +2,12 @@ import { Link, useParams } from 'react-router'
 import MenuList from '../components/MenuList.jsx'
 import RecentlyViewed from '../components/RecentlyViewed.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
-import useVendors from '../hooks/useVendors.js'
+import { useVendor } from '../hooks/useVendor.js'
 import useRecentlyViewed from '../hooks/useRecentlyViewed.js'
 
 function VendorPage() {
   const { id } = useParams() // from the :id part of the URL, e.g. /vendor/2416969-kedai-ayam-gunting
-  const { vendors, loading, error, reload } = useVendors()
+  const { vendor, menu, loading, error } = useVendor(id) // live from Firestore
   const recent = useRecentlyViewed()
 
   function handleView(item) {
@@ -16,9 +16,7 @@ function VendorPage() {
   }
 
   if (loading) return <Loading text="Loading menu…" />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
-
-  const vendor = vendors.find((v) => v.id === id)
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) {
     return (
       <section className="card">
@@ -28,6 +26,9 @@ function VendorPage() {
       </section>
     )
   }
+
+  // Each cart line must know its vendor, so orders can be split per vendor.
+  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
 
   return (
     <>
@@ -39,7 +40,7 @@ function VendorPage() {
         <p className="muted">
           {vendor.location} · Open {vendor.openHours}
         </p>
-        <MenuList items={vendor.menu} onView={handleView} />
+        <MenuList items={items} onView={handleView} />
       </section>
       <RecentlyViewed items={recent.items} onClear={recent.clear} />
     </>

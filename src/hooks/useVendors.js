@@ -1,35 +1,34 @@
 import { useEffect, useState } from 'react'
+import { subscribeToVendors } from '../services/vendors.js'
 
-// Loads public/api/vendors.json. reload() fetches it again after an error.
-function useVendors() {
-  const [vendors, setVendors] = useState(null) // null until the fetch finishes
+// Week 6: all vendors, LIVE from Firestore (was a one-off fetch of vendors.json in Weeks 3-5).
+export function useVendors() {
+  const [vendors, setVendors] = useState([])
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [reloadKey, setReloadKey] = useState(0) // bump it to fetch again
+  const [reloadKey, setReloadKey] = useState(0) // bump it to subscribe again after an error
 
   useEffect(() => {
-    const controller = new AbortController()
-
-    fetch('/api/vendors.json', { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.json()
-      })
-      .then((data) => setVendors(data))
-      .catch((err) => {
-        if (err.name !== 'AbortError') setError(err.message)
-      })
-
-    // cleanup: cancel the request if the component unmounts or reloadKey changes
-    return () => controller.abort()
+    const unsubscribe = subscribeToVendors(
+      (data) => {
+        setVendors(data)
+        setLoading(false)
+      },
+      (err) => {
+        setError(err.message)
+        setLoading(false)
+      },
+    )
+    return unsubscribe // stop listening when the component unmounts
   }, [reloadKey])
 
+  // Reset loading and error here, in the event handler, not inside the effect
+  // (the lint rule react-hooks/set-state-in-effect does not allow setState at the top of an effect).
   function reload() {
+    setLoading(true)
     setError(null)
-    setVendors(null)
     setReloadKey((k) => k + 1)
   }
 
-  return { vendors, loading: !vendors && !error, error, reload }
+  return { vendors, loading, error, reload }
 }
-
-export default useVendors
