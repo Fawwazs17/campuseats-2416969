@@ -33,3 +33,19 @@
    _TODO (owner)_
 
 Bugs hit this week (M2 section 4.3): _TODO (owner): what happened, the cause, your fix._
+
+# Week 7
+
+> PLACEHOLDER: answer each question in your own words (4-8 sentences each). Not written by AI.
+
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+
+   _TODO (owner)_
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+   _TODO (owner)_
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+   _TODO (owner)_

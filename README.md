@@ -10,6 +10,13 @@ Base: Route A, I continued from my own Week 4 code (all six Week 4 checks passed
 2. Copy `.env.example` to `.env.local` and fill in the six values from the Firebase console (gear icon, Settings, General, Your apps, Config). `.env.local` is git-ignored.
 3. `npm run dev`
 
+## Firebase (Weeks 5-7)
+
+- Accounts: Firebase Authentication (email/password and Google).
+- Data: Cloud Firestore, `vendors/{vendorId}` with a `menu` subcollection, `orders/{orderId}`, `users/{uid}` (profile and role), `recent/{uid}` (my personal feature, Recently viewed).
+- Roles: every new account is a `student`. An admin approves vendor applications at `/admin`, which makes the owner a `vendor`.
+- Security rules: `firestore.rules`, published with `firebase deploy --only firestore:rules`. No Cloud Storage: menu photos are links.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
