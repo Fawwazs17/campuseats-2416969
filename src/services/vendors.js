@@ -28,7 +28,9 @@ export function subscribeToVendor(vendorId, onData, onError) {
   return onSnapshot(
     doc(db, 'vendors', vendorId),
     (snap) => onData(snap.exists() ? { id: snap.id, ...snap.data() } : null),
-    onError,
+    // Week 7: the rules deny reading a stall that does not exist or is not approved
+    // (e.g. /vendor/zzz). For the visitor that is simply "Vendor not found".
+    (err) => (err.code === 'permission-denied' ? onData(null) : onError(err)),
   )
 }
 
