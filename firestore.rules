@@ -1,0 +1,71 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ---- helper functions ----
+    function signedIn() { return request.auth != null; }
+    function isUser(uid) { return signedIn() && request.auth.uid == uid; }
+    function userDoc() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+    function isAdmin() { return signedIn() && exists(userDoc()) && get(userDoc()).data.role == 'admin'; }
+    function vendorOwner(vendorId) {
+      return get(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid;
+    }
+
+    // ---- users/{uid}: profile and role ----
+    match /users/{uid} {
+      allow read: if isUser(uid) || isAdmin();
+      // a new profile must start as a student
+      allow create: if isUser(uid) && request.resource.data.role == 'student';
+      // you may edit your own profile but never your role; an admin may change anything
+      allow update: if isAdmin() || (isUser(uid) && request.resource.data.role == resource.data.role);
+      allow delete: if isAdmin();
+    }
+
+    // ---- vendors/{vendorId} and their menus ----
+    match /vendors/{vendorId} {
+      allow read: if resource.data.approved == true || isAdmin()
+        || (signedIn() && resource.data.ownerUid == request.auth.uid);
+      // apply for your own stall, which starts unapproved
+      allow create: if isAdmin() || (signedIn() && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.approved == false);
+      // the owner may edit their stall but not approve it or give it away
+      allow update: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.approved == resource.data.approved
+        && request.resource.data.ownerUid == resource.data.ownerUid);
+      allow delete: if isAdmin();
+
+      match /menu/{itemId} {
+        allow read: if true;
+        // only the stall owner (or an admin) may add, change or delete menu items
+        allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+      }
+    }
+
+    // ---- orders/{orderId} ----
+    match /orders/{orderId} {
+      allow read: if signedIn() && (resource.data.studentUid == request.auth.uid
+        || resource.data.vendorOwnerUid == request.auth.uid || isAdmin());
+
+      // TODO 4 (create): a student places an order for themself, as Received,
+      // and vendorOwnerUid must be the real owner of that stall.
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.status == 'Received'
+        && request.resource.data.vendorOwnerUid == vendorOwner(request.resource.data.vendorId);
+
+      // TODO 5 (update by the vendor): the stall owner may change the status, and nothing else.
+      allow update: if signedIn()
+        && resource.data.vendorOwnerUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+
+      // TODO 6 (Week 6 B5, the student's own Update and Delete): only your own order,
+      // only while it is still Received; an update may change pickupTime only.
+      allow update: if signedIn()
+        && resource.data.studentUid == request.auth.uid
+        && resource.data.status == 'Received'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pickupTime']);
+      allow delete: if signedIn()
+        && resource.data.studentUid == request.auth.uid
+        && resource.data.status == 'Received';
+    }
+  }
+}
