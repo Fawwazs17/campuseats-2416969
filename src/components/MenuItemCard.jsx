@@ -1,3 +1,5 @@
+import { memo } from 'react'
+
 function MenuItemCard({ item, onAdd, onView }) {
   return (
     <article className="card menu-card">
@@ -22,4 +24,5 @@ function MenuItemCard({ item, onAdd, onView }) {
   )
 }
 
-export default MenuItemCard
+// Week 8: re-render only when item, onAdd or onView change
+export default memo(MenuItemCard)
