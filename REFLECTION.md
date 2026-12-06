@@ -49,3 +49,19 @@ Bugs hit this week (M2 section 4.3): _TODO (owner): what happened, the cause, yo
 3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
 
    _TODO (owner)_
+
+# Week 8
+
+> PLACEHOLDER: answer each question in your own words (4-8 sentences each). Not written by AI.
+
+1. List your tests (at least 3). For each: what it checks, and what bug it would catch.
+
+   _TODO (owner)_
+
+2. Your deployment: the steps you ran, your live URL, and one problem you hit (e.g. 404 on refresh) with its fix.
+
+   _TODO (owner)_
+
+3. One decision from Weeks 5-8 you would make differently now, and why.
+
+   _TODO (owner)_

@@ -1,5 +1,7 @@
 # CampusEats (2416969)
 
+Live: https://campuseats-2416969.web.app
+
 Firebase project ID: campuseats-2416969
 
 Base: Route A, I continued from my own Week 4 code (all six Week 4 checks passed; my Week 1-4 code is at tag react-done).
@@ -9,6 +11,11 @@ Base: Route A, I continued from my own Week 4 code (all six Week 4 checks passed
 1. `npm install`
 2. Copy `.env.example` to `.env.local` and fill in the six values from the Firebase console (gear icon, Settings, General, Your apps, Config). `.env.local` is git-ignored.
 3. `npm run dev`
+
+## Test and deploy (Week 8)
+
+- `npm test` runs the Vitest tests in watch mode, `npm run test:run` runs them once.
+- `npm run deploy` builds the app and deploys Firebase Hosting and `firestore.rules`. `firebase.json` rewrites every path to `index.html`, so links such as `/orders` load directly.
 
 ## Firebase (Weeks 5-7)
 
