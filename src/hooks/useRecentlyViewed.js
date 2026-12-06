@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from './useAuth.js'
 import { subscribeToRecent, saveRecent } from '../services/recent.js'
+import { addRecent } from '../features.js'
 
 // Personal feature (matric digit 9): Recently viewed, newest first, no duplicates, max 5.
 // Week 6 step: a signed-in user's list is saved in Firestore at recent/{uid} and read LIVE,
@@ -34,7 +35,7 @@ function useRecentlyViewed() {
 
   function addViewed(item) {
     const viewed = { id: item.id, name: item.name, price: item.price, vendorId: item.vendorId }
-    setItems([viewed, ...items.filter((v) => v.id !== item.id)].slice(0, 5))
+    setItems(addRecent(items, viewed)) // Week 8: the rule lives in features.js and is tested
   }
 
   function clear() {
